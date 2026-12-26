@@ -1,0 +1,82 @@
+<view class="page overview-page">
+  <demo-notice wx:if="{{demoMode}}" />
+  <view class="overview-head">
+    <view>
+      <text class="eyebrow">Monitoring Overview</text>
+      <view class="title">监测概览</view>
+      <view class="subtitle">面向治理的热点排名与近期上报概览</view>
+    </view>
+  </view>
+
+  <view class="filter-row">
+    <button
+      wx:for="{{ranges}}"
+      wx:key="value"
+      class="filter {{activeRange === item.value ? 'filter-active' : ''}}"
+      data-range="{{item.value}}"
+      bindtap="onRangeTap"
+    >
+      {{item.label}}
+    </button>
+  </view>
+
+  <view wx:if="{{loading}}" class="state-panel">
+    <view class="state-title">正在加载监测数据</view>
+    <view class="state-copy">正在同步当前时间范围内的上报记录...</view>
+  </view>
+  <view wx:elif="{{errorMessage}}" class="state-panel error-panel">
+    <view class="state-title">监测数据暂时不可用</view>
+    <view class="state-copy">{{errorMessage}}</view>
+    <button class="state-action" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <view wx:if="{{!loading && !errorMessage}}" class="overview-grid">
+    <view class="panel">
+      <view class="panel-head">
+        <view class="panel-title">建筑热点排名</view>
+        <text class="panel-count">{{overview.buildingRanking.length}}</text>
+      </view>
+      <view wx:if="{{overview.buildingRanking.length === 0}}" class="empty-copy">暂无建筑热点数据</view>
+      <view wx:for="{{overview.buildingRanking}}" wx:key="key" class="ranking-row">
+        <text class="rank-index">{{index + 1}}</text>
+        <view class="rank-main">
+          <view class="rank-title">{{item.title}}</view>
+          <view class="rank-subtitle">{{item.subtitle}} · 最近 {{item.latestTime}}</view>
+        </view>
+        <text class="rank-count">{{item.count}}</text>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-head">
+        <view class="panel-title">具体位置统计</view>
+        <text class="panel-count">{{overview.specificLocationRanking.length}}</text>
+      </view>
+      <view wx:if="{{overview.specificLocationRanking.length === 0}}" class="empty-copy">暂无具体位置统计</view>
+      <view wx:for="{{overview.specificLocationRanking}}" wx:key="key" class="ranking-row">
+        <text class="rank-index">{{index + 1}}</text>
+        <view class="rank-main">
+          <view class="rank-title">{{item.title}}</view>
+          <view class="rank-subtitle">{{item.subtitle}} · 最近 {{item.latestTime}}</view>
+        </view>
+        <text class="rank-count">{{item.count}}</text>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-head">
+        <view class="panel-title">近期上报</view>
+        <text class="panel-count">{{overview.recentReports.length}}</text>
+      </view>
+      <view wx:if="{{overview.recentReports.length === 0}}" class="empty-copy">暂无近期上报</view>
+      <view wx:for="{{overview.recentReports}}" wx:key="id" class="report-row">
+        <view class="report-top">
+          <text class="report-location">{{item.locationName}}</text>
+          <text class="report-time">{{item.time}}</text>
+        </view>
+        <view class="report-meta">{{item.specificLocation || '未填写具体位置'}} · {{item.type}}</view>
+        <view wx:if="{{item.note}}" class="report-note">{{item.note}}</view>
+      </view>
+    </view>
+  </view>
+</view>

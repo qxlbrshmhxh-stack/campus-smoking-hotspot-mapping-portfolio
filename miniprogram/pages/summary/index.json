@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Summary",
+  "usingComponents": {
+    "demo-notice": "/components/demo-notice/index"
+  }
+}

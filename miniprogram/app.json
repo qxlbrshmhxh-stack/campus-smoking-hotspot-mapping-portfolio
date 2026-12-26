@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/map/index",
+    "pages/report/index",
+    "pages/profile/index",
+    "pages/overview/index",
+    "pages/summary/index",
+    "pages/usage-guide/index",
+    "pages/rules-guide/index",
+    "pages/privacy-guide/index",
+    "pages/hotspot-detail/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "校园控烟地图",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#f7f8f5",
+    "backgroundColor": "#f7f8f5"
+  },
+  "tabBar": {
+    "color": "#7a8178",
+    "selectedColor": "#2f6b4f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/map/index",
+        "text": "热力地图"
+      },
+      {
+        "pagePath": "pages/report/index",
+        "text": "上报"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在上报时定位控烟问题场所"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

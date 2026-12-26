@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "上报",
+  "usingComponents": {
+    "demo-notice": "/components/demo-notice/index"
+  }
+}

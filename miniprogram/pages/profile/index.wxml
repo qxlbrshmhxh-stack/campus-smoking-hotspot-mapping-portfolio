@@ -1,0 +1,71 @@
+<view class="page profile-page">
+  <demo-notice wx:if="{{demoMode}}" />
+  <view class="profile-head">
+    <view class="avatar-placeholder">我</view>
+    <view>
+      <view class="section-title">我的</view>
+      <view class="muted">查看上报记录与说明入口</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">{{demoMode ? '演示账号' : '已绑定当前微信账号'}}</view>
+    <view class="entry-subtitle">
+      你的上报记录将自动保存到这里。平台仅用于区分你的个人记录，不公开展示微信身份信息；热力地图中只展示点位统计，不显示上报人。
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">我的上报记录</view>
+    <view wx:if="{{loadingReports}}" class="record-empty">正在加载上报记录...</view>
+    <view wx:elif="{{reportErrorMessage}}" class="record-empty">{{reportErrorMessage}}</view>
+    <view wx:elif="{{reports.length === 0}}" class="record-empty">暂无上报记录</view>
+    <view wx:else>
+      <view wx:for="{{reports}}" wx:key="id" class="record-row">
+        <view>
+          <view class="record-location">{{item.locationName}}</view>
+          <view class="record-time">{{item.time}}</view>
+        </view>
+        <text class="record-status">{{item.status}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="entry-row" bindtap="openOverview">
+      <view>
+        <text>监测概览</text>
+        <view class="entry-subtitle">查看热点排名与近期上报</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="entry-row" bindtap="openSummary">
+      <view>
+        <text>汇总简报</text>
+        <view class="entry-subtitle">生成展示用数据摘要</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="entry-row" bindtap="openUsageGuide">
+      <view>
+        <text>使用说明</text>
+        <view class="entry-subtitle">了解如何提交控烟线索</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="entry-row" bindtap="openRulesGuide">
+      <view>
+        <text>规则说明</text>
+        <view class="entry-subtitle">查看适合上报的内容范围</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="entry-row" bindtap="openPrivacyGuide">
+      <view>
+        <text>隐私说明</text>
+        <view class="entry-subtitle">了解信息使用与展示方式</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+</view>

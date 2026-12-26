@@ -1,0 +1,138 @@
+<view class="page report-page">
+  <demo-notice wx:if="{{demoMode}}" />
+  <view class="page-head">
+    <view class="section-title">{{demoMode ? '上报表单预览' : '提交上报'}}</view>
+    <view class="head-copy" wx:if="{{demoMode}}">请选择预设示例地点。表单仅用于预览，请勿填写真实个人信息。</view>
+    <view class="head-copy" wx:else>请尽量补充清晰的地点与现场情况，提交后会记录到你的个人上报记录中。</view>
+  </view>
+
+  <view class="form-card">
+    <view class="form-field location-first-field">
+      <text class="label">控烟问题场所定位</text>
+      <view class="field-help location-help" wx:if="{{demoMode}}">预览使用合成点位，无需地理位置权限。</view>
+      <view class="field-help location-help" wx:else>请选择地图上的具体场所。需要时可主动授权使用当前位置，再补充具体位置。</view>
+      <view class="location-picker-card {{hasPickedPoint ? 'location-picker-card-active' : ''}}">
+        <view>
+          <view class="picked-location-name">{{locationName || '尚未定位'}}</view>
+          <view class="picked-location-meta">
+            {{hasPickedPoint ? locationSourceLabel + ' · ' + pickedLat + '，' + pickedLng : (demoMode ? '预览只显示示例场所与坐标' : '定位后会记录场所名称与坐标')}}
+          </view>
+        </view>
+      </view>
+      <view class="location-action-row">
+        <button class="location-action primary-location-action" bindtap="chooseMapLocation">{{demoMode ? '填入示例地点' : '搜索/勾选地点'}}</button>
+        <button wx:if="{{!demoMode}}" class="location-action" bindtap="useCurrentLocation">使用当前位置</button>
+        <button wx:if="{{hasPickedPoint}}" class="location-action" bindtap="clearPickedLocation">清除</button>
+      </view>
+    </view>
+
+    <view wx:if="{{false}}" class="form-field">
+      <text class="label">建筑/区域</text>
+      <input
+        class="input"
+        value="{{locationSearchValue}}"
+        placeholder="搜索建筑名称，如图书馆、食堂、宿舍"
+        bindinput="onLocationSearchInput"
+      />
+      <view class="building-results">
+        <button
+          wx:for="{{filteredLocations}}"
+          wx:key="locationKey"
+          class="building-option {{locationKey === item.locationKey ? 'building-option-active' : ''}}"
+          data-location-key="{{item.locationKey}}"
+          bindtap="selectLocation"
+        >
+          <text>{{item.locationName}}</text>
+          <text class="building-type">{{item.areaType}}</text>
+        </button>
+      </view>
+      <view wx:if="{{!loadingLocations && filteredLocations.length === 0}}" class="field-help location-help">
+        没有匹配的建筑，可选择“其他”后填写具体位置。
+      </view>
+      <view wx:if="{{locationKey}}" class="field-help location-help">
+        {{buildingName}} · {{areaType}}
+      </view>
+    </view>
+
+    <view class="form-field">
+      <text class="label">具体位置</text>
+      <input
+        class="input"
+        value="{{specificLocationValue}}"
+        placeholder="选填，如二楼男厕、东侧楼梯间、北门口、连廊走廊"
+        bindinput="onSpecificLocationInput"
+      />
+      <view wx:if="{{requiresSpecificLocationDetail}}" class="field-help specific-location-help">
+        当前定位结果较为宽泛，请填写更完整的具体位置。例如：德济楼二楼男厕、图书馆东侧楼梯间、中苑食堂北门口。
+      </view>
+    </view>
+
+    <view class="form-field">
+      <text class="label">反馈场所存在问题</text>
+      <picker mode="selector" range="{{reportTypes}}" value="{{reportTypeIndex}}" bindchange="onReportTypeChange">
+        <view class="picker-value">{{reportTypes[reportTypeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-field">
+      <text class="label">发生日期</text>
+      <picker mode="date" value="{{reportDateValue}}" end="{{todayDateValue}}" bindchange="onReportDateChange">
+        <view class="picker-value {{!reportDateValue ? 'picker-placeholder' : ''}}">
+          {{reportDateValue || '请选择发生日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-field">
+      <text class="label">大致时段</text>
+      <picker mode="selector" range="{{timePeriods}}" value="{{timePeriodIndex}}" bindchange="onTimePeriodChange">
+        <view class="picker-value {{!timePeriodValue ? 'picker-placeholder' : ''}}">
+          {{timePeriodValue || '选填'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="switch-row">
+      <view>
+        <text class="label">是否室内/半封闭区域</text>
+        <view class="field-help">如楼道、雨棚、连廊等通风受限区域</view>
+      </view>
+      <switch checked="{{indoorValue}}" color="#2f6b4f" bindchange="onIndoorChange" />
+    </view>
+
+    <view wx:if="{{!demoMode}}" class="form-field">
+      <text class="label">可选照片上传</text>
+      <view class="field-help photo-help">选填。请尽量避免上传可识别个人人脸，仅用于记录环境问题与位置情况，若需要上传请进行打码处理。</view>
+      <view class="field-help photo-help">图片将自动压缩后上传，请尽量避免选择过大的原图。</view>
+      <view class="field-help photo-help">如果照片上传失败，可先无图提交；也可以点击右上角“…”后重新进入小程序，再尝试上传。</view>
+      <view class="upload-placeholder {{photoPath ? 'upload-placeholder-selected' : ''}}" bindtap="choosePhoto">
+        <image wx:if="{{photoPath}}" class="photo-preview" src="{{photoPath}}" mode="aspectFill"></image>
+        <text wx:if="{{!photoPath}}" class="upload-plus">+</text>
+        <view wx:if="{{photoPath}}" class="photo-actions">
+          <button class="photo-action" catchtap="choosePhoto">更换</button>
+          <button class="photo-action" catchtap="clearPhoto">移除</button>
+        </view>
+        <text>添加照片</text>
+      </view>
+    </view>
+
+    <view class="form-field">
+      <text class="label">备注</text>
+      <textarea class="textarea" value="{{noteValue}}" placeholder="补充看到的情况，非必填" maxlength="120" bindinput="onNoteInput" />
+    </view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="form-error">{{errorMessage}}</view>
+  <view wx:if="{{demoMode}}" class="field-help location-help anonymous-note">示例表单不会保存或上传任何上报、位置、照片或备注。</view>
+  <view wx:else class="field-help location-help anonymous-note">
+    匿名上报说明：你的上报将在热力地图中匿名展示，仅用于统计校园公共空间控烟热点。其他用户不会看到你的微信身份信息。
+  </view>
+  <button
+    class="submit-button {{submitting ? 'submit-button-disabled' : ''}}"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+    bindtap="onSubmit"
+  >
+    {{demoMode ? '预览提交' : (submitting ? '提交中...' : '提交上报')}}
+  </button>
+</view>

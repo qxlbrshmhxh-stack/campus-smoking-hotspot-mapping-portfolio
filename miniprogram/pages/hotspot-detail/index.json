@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "热点详情",
+  "usingComponents": {
+    "demo-notice": "/components/demo-notice/index"
+  }
+}

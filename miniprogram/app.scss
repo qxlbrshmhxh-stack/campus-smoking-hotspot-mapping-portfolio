@@ -1,0 +1,37 @@
+page {
+  min-height: 100%;
+  background: #f7f8f5;
+  color: #1f2722;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+view,
+text,
+button,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  background: transparent;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 56rpx;
+}
+
+.section-title {
+  margin-bottom: 20rpx;
+  color: #1f2722;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.muted {
+  color: #768078;
+}

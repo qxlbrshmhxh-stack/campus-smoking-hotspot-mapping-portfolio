@@ -1,0 +1,276 @@
+.map-page {
+  padding-bottom: 88rpx;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin-bottom: 28rpx;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #5c8069;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.title {
+  color: #17211b;
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.subtitle {
+  max-width: 460rpx;
+  margin-top: 12rpx;
+  color: #6c746e;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.report-button {
+  flex: 0 0 auto;
+  min-width: 170rpx;
+  height: 72rpx;
+  border-radius: 8rpx;
+  background: #2f6b4f;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 72rpx;
+}
+
+.filter-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.filter {
+  height: 64rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #d8ded7;
+  border-radius: 8rpx;
+  background: #fff;
+  color: #68736b;
+  font-size: 26rpx;
+  line-height: 64rpx;
+}
+
+.filter-active {
+  border-color: #2f6b4f;
+  background: #e8f1eb;
+  color: #2f6b4f;
+  font-weight: 700;
+}
+
+.map-shell {
+  overflow: hidden;
+  margin-bottom: 36rpx;
+  border: 1rpx solid #dfe5df;
+  border-radius: 8rpx;
+  background: #eef3ef;
+}
+
+.campus-map {
+  width: 100%;
+  height: 620rpx;
+}
+
+.marker-legend {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 18rpx 22rpx;
+  background: #fff;
+  color: #68736b;
+  font-size: 24rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+}
+
+.dot-green {
+  background: #0f7a38;
+}
+
+.dot-yellow {
+  background: #c28c12;
+}
+
+.dot-orange {
+  background: #cf6516;
+}
+
+.dot-red {
+  background: #b62c2c;
+}
+
+.map-note {
+  padding: 0 22rpx 20rpx;
+  background: #fff;
+  color: #7a8178;
+  font-size: 24rpx;
+}
+
+.list-panel {
+  margin-bottom: 20rpx;
+  border: 1rpx solid #e1e6e0;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.list-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 24rpx 28rpx;
+}
+
+.list-title {
+  color: #1f2722;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.list-meta {
+  margin-top: 6rpx;
+  color: #7a8178;
+  font-size: 24rpx;
+}
+
+.list-toggle-text {
+  flex: 0 0 auto;
+  color: #2f6b4f;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.hotspot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.hotspot-card {
+  padding: 28rpx;
+  border: 1rpx solid #e1e6e0;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.state-panel {
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #e1e6e0;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.error-panel {
+  border-color: #ead8c7;
+  background: #fffaf5;
+}
+
+.state-title {
+  color: #263029;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.state-copy {
+  margin-top: 10rpx;
+  color: #6f7871;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.state-action {
+  display: inline-block;
+  min-width: 150rpx;
+  height: 64rpx;
+  margin-top: 22rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #cbd6ce;
+  border-radius: 8rpx;
+  color: #2f6b4f;
+  font-size: 26rpx;
+  line-height: 64rpx;
+}
+
+.primary-action {
+  border-color: #2f6b4f;
+  background: #2f6b4f;
+  color: #fff;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.hotspot-name {
+  color: #1f2722;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.hotspot-area {
+  margin-top: 8rpx;
+  color: #7a8178;
+  font-size: 24rpx;
+}
+
+.severity {
+  min-width: 58rpx;
+  height: 42rpx;
+  border-radius: 8rpx;
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 42rpx;
+  text-align: center;
+}
+
+.severity-high {
+  background: #be4b49;
+}
+
+.severity-medium {
+  background: #c7852a;
+}
+
+.severity-low {
+  background: #4f8d66;
+}
+
+.hotspot-desc {
+  margin-top: 18rpx;
+  color: #4f5a53;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 22rpx;
+  color: #6f7871;
+  font-size: 24rpx;
+}

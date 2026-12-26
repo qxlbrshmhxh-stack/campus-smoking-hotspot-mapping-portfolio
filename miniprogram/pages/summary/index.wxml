@@ -1,0 +1,111 @@
+<view class="page summary-page">
+  <demo-notice wx:if="{{demoMode}}" />
+  <view class="summary-head">
+    <view>
+      <text class="eyebrow">Briefing Summary</text>
+      <view class="title">汇总简报</view>
+      <view class="subtitle">基于当前上报数据生成展示用治理摘要</view>
+    </view>
+  </view>
+
+  <view class="filter-row">
+    <button
+      wx:for="{{ranges}}"
+      wx:key="value"
+      class="filter {{activeRange === item.value ? 'filter-active' : ''}}"
+      data-range="{{item.value}}"
+      bindtap="onRangeTap"
+    >
+      {{item.label}}
+    </button>
+  </view>
+
+  <view wx:if="{{loading}}" class="state-panel">
+    <view class="state-title">正在生成简报</view>
+    <view class="state-copy">正在同步当前时间范围内的上报数据...</view>
+  </view>
+  <view wx:elif="{{errorMessage}}" class="state-panel error-panel">
+    <view class="state-title">简报暂时不可用</view>
+    <view class="state-copy">{{errorMessage}}</view>
+    <button class="state-action" bindtap="retryLoad">重新生成</button>
+  </view>
+
+  <view wx:if="{{!loading && !errorMessage}}" class="summary-content">
+    <view class="poster-card">
+      <view class="poster-top">
+        <view>
+          <text class="poster-eyebrow">Campus Smoke Control</text>
+          <view class="poster-title">治理简报</view>
+        </view>
+        <text class="poster-range">{{activeRangeLabel}}</text>
+      </view>
+
+      <view class="poster-summary">{{readableSummary}}</view>
+
+      <view class="poster-section">
+        <view class="poster-section-title">热点建筑</view>
+        <view wx:if="{{posterBuildings.length === 0}}" class="poster-empty">暂无数据</view>
+        <view wx:for="{{posterBuildings}}" wx:key="key" class="poster-row">
+          <text class="poster-row-title">{{item.title}}</text>
+          <text class="poster-row-count">{{item.count}} 次</text>
+        </view>
+      </view>
+
+      <view class="poster-section">
+        <view class="poster-section-title">高频具体位置</view>
+        <view wx:if="{{posterSpecificLocations.length === 0}}" class="poster-empty">暂无数据</view>
+        <view wx:for="{{posterSpecificLocations}}" wx:key="key" class="poster-row">
+          <text class="poster-row-title">{{item.title}}</text>
+          <text class="poster-row-count">{{item.count}} 次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="summary-card narrative-card">
+      <view class="card-head">
+        <view class="card-title">文字摘要</view>
+        <button class="copy-button" bindtap="copySummary">复制</button>
+      </view>
+      <view class="narrative-text">{{readableSummary}}</view>
+    </view>
+
+    <view class="summary-card">
+      <view class="card-title">重点建筑</view>
+      <view wx:if="{{overview.buildingRanking.length === 0}}" class="empty-copy">暂无建筑热点数据</view>
+      <view wx:for="{{topBuildings}}" wx:key="key" class="brief-row">
+        <text class="brief-rank">{{index + 1}}</text>
+        <view class="brief-main">
+          <view class="brief-title">{{item.title}}</view>
+          <view class="brief-subtitle">{{item.subtitle}} · 最近 {{item.latestTime}}</view>
+        </view>
+        <text class="brief-count">{{item.count}}</text>
+      </view>
+    </view>
+
+    <view class="summary-card">
+      <view class="card-title">重点具体位置</view>
+      <view wx:if="{{overview.specificLocationRanking.length === 0}}" class="empty-copy">暂无具体位置统计</view>
+      <view wx:for="{{topSpecificLocations}}" wx:key="key" class="brief-row">
+        <text class="brief-rank">{{index + 1}}</text>
+        <view class="brief-main">
+          <view class="brief-title">{{item.title}}</view>
+          <view class="brief-subtitle">{{item.subtitle}} · 最近 {{item.latestTime}}</view>
+        </view>
+        <text class="brief-count">{{item.count}}</text>
+      </view>
+    </view>
+
+    <view class="summary-card">
+      <view class="card-title">近期上报亮点</view>
+      <view wx:if="{{overview.recentReports.length === 0}}" class="empty-copy">暂无近期上报</view>
+      <view wx:for="{{reportHighlights}}" wx:key="id" class="highlight-row">
+        <view class="highlight-top">
+          <text class="highlight-title">{{item.locationName}}</text>
+          <text class="highlight-time">{{item.time}}</text>
+        </view>
+        <view class="highlight-meta">{{item.specificLocation || '未填写具体位置'}} · {{item.type}}</view>
+        <view wx:if="{{item.note}}" class="highlight-note">{{item.note}}</view>
+      </view>
+    </view>
+  </view>
+</view>

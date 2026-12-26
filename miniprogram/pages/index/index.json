@@ -1,0 +1,7 @@
+{
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true,
+  "usingComponents": {
+    "demo-notice": "/components/demo-notice/index"
+  }
+}

@@ -1,0 +1,93 @@
+<view class="page map-page">
+  <demo-notice wx:if="{{demoMode}}" />
+  <view class="hero">
+    <view>
+      <text class="eyebrow">Campus Smoke Map</text>
+      <view class="title">校园控烟地图</view>
+      <view class="subtitle">{{demoMode ? '切换时间窗，查看示例地点的模拟上报计数。' : '查看近期高频上报点位，帮助校园公共空间保持清爽。'}}</view>
+    </view>
+    <button class="report-button" bindtap="goReport">{{demoMode ? '表单预览' : '我要上报'}}</button>
+  </view>
+
+  <view class="filter-row">
+    <button
+      wx:for="{{filters}}"
+      wx:key="*this"
+      class="filter {{activeFilter === item ? 'filter-active' : ''}}"
+      data-filter="{{item}}"
+      bindtap="onFilterTap"
+    >
+      {{item}}
+    </button>
+  </view>
+
+  <view class="map-shell">
+    <map
+      class="campus-map"
+      latitude="{{mapLatitude}}"
+      longitude="{{mapLongitude}}"
+      scale="{{mapScale}}"
+      markers="{{mapMarkers}}"
+      show-location="{{false}}"
+      bindmarkertap="onMarkerTap"
+    ></map>
+    <view class="marker-legend">
+      <view class="legend-item"><text class="legend-dot dot-green"></text><text>低</text></view>
+      <view class="legend-item"><text class="legend-dot dot-yellow"></text><text>中</text></view>
+      <view class="legend-item"><text class="legend-dot dot-orange"></text><text>高</text></view>
+      <view class="legend-item"><text class="legend-dot dot-red"></text><text>高频</text></view>
+    </view>
+    <view wx:if="{{loaded && !loading && hotspots.length > 0 && mapMarkers.length === 0}}" class="map-note">
+      当前热点暂无坐标，已在下方列表展示。
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state-panel">
+    <view class="state-title">正在加载热点</view>
+    <view class="state-copy">正在同步最新上报数据...</view>
+  </view>
+  <view wx:elif="{{errorMessage}}" class="state-panel error-panel">
+    <view class="state-title">数据暂时不可用</view>
+    <view class="state-copy">{{errorMessage}}</view>
+    <button class="state-action" bindtap="retryLoad">重新加载</button>
+  </view>
+  <view wx:elif="{{loaded && hotspots.length === 0}}" class="state-panel">
+    <view class="state-title">暂无热点</view>
+    <view class="state-copy">当前筛选范围内还没有形成热点。你可以先提交一条上报。</view>
+    <button class="state-action primary-action" bindtap="goReport">我要上报</button>
+  </view>
+
+  <view wx:if="{{!loading && hotspots.length > 0}}" class="list-panel">
+    <view class="list-toggle" bindtap="toggleHotspotList">
+      <view>
+        <view class="list-title">热点列表</view>
+        <view class="list-meta">{{activeFilter}} · {{hotspots.length}} 个热点</view>
+      </view>
+      <text class="list-toggle-text">{{hotspotListExpanded ? '收起' : '展开'}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && hotspots.length > 0 && hotspotListExpanded}}" class="hotspot-list">
+    <view
+      wx:for="{{hotspots}}"
+      wx:key="groupKey"
+      class="hotspot-card"
+      data-location-key="{{item.groupKey}}"
+      bindtap="openHotspot"
+    >
+      <view class="card-top">
+        <view>
+          <view class="hotspot-name">{{item.cleanTitle || item.title}}</view>
+          <view class="hotspot-area">{{item.subtitle}}</view>
+        </view>
+        <text class="severity severity-{{item.severityClass}}">{{item.severity}}</text>
+      </view>
+      <view class="hotspot-desc">近30天上报 {{item.count30d}} 次</view>
+      <view class="metric-row">
+        <text>总计 {{item.totalCount}}</text>
+        <text>7天 {{item.count7d}}</text>
+        <text>最近：{{item.latestReportAt}}</text>
+      </view>
+    </view>
+  </view>
+</view>

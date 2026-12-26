@@ -1,0 +1,36 @@
+<view class="page guide-page">
+  <view class="guide-head">
+    <view class="section-title">使用说明</view>
+    <view class="guide-lead">校园控烟地图用于记录和查看校园公共空间中的吸烟相关线索，帮助后续治理更有依据。</view>
+  </view>
+
+  <view class="guide-panel">
+    <view class="guide-section">
+      <view class="guide-title">这个工具可以做什么</view>
+      <view class="guide-copy">你可以查看近期高频上报地点，也可以提交自己发现的控烟问题线索。上报内容会用于形成地点热力和简要统计。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">如何上报</view>
+      <view class="guide-copy">进入“上报”页后，优先通过地图搜索并选择可识别的具体地点；如果搜索不到，可以使用当前位置，并补充更完整的具体位置。</view>
+      <view class="guide-copy">选择问题类型、发生日期、是否为室内或半封闭区域后，即可提交。备注可以补充现场情况，但不需要填写个人信息。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">具体位置要写清楚</view>
+      <view class="guide-copy">建议写成“德济楼二楼男厕”“图书馆东侧楼梯间”“中苑食堂北门口”这类可定位的描述，避免只写“厕所”“门口”“楼道”等过于宽泛的内容。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">关于图片</view>
+      <view class="guide-copy">照片上传是可选的，仅作为辅助证据。请尽量避免上传可识别个人人脸，如确需上传，请先进行打码处理。</view>
+      <view class="guide-copy">普通用户页面不会公开展示上传图片，图片仅为后续内部核查或管理场景预留。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">关于账号与公开展示</view>
+      <view class="guide-copy">本小程序采用微信静默登录，仅用于区分“我的上报记录”和防止重复、异常操作。公开页面不会展示上报人的微信身份、昵称、头像或手机号。热力地图仅展示点位、时间和统计信息。</view>
+      <view class="guide-copy">请勿上传包含清晰人脸、个人隐私或容易引发纠纷的图片与文字。</view>
+    </view>
+  </view>
+</view>

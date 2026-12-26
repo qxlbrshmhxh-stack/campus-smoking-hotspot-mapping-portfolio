@@ -1,0 +1,83 @@
+<view class="page guide-page">
+  <view class="guide-head">
+    <view class="section-title">隐私说明</view>
+    <view class="guide-lead" wx:if="{{demoMode}}">本作品集预览使用合成地点和上报记录，展示时间筛选、地图标记和表单。</view>
+    <view class="guide-lead" wx:else>本工具用于记录校园公共空间内与吸烟相关的问题线索，帮助识别高发地点并形成热点参考。</view>
+  </view>
+
+  <view class="guide-panel" wx:if="{{demoMode}}">
+    <view class="guide-section">
+      <view class="guide-title">位置与设备权限</view>
+      <view class="guide-copy">表单只填入预设合成地点，不读取设备定位，不打开系统地图选点、相册或相机。原生地图组件可能通过微信加载底图，底图服务与示例数据分开。</view>
+    </view>
+    <view class="guide-section">
+      <view class="guide-title">表单数据</view>
+      <view class="guide-copy">演示不会登录、保存上报或上传图片。离开表单后，填写内容不会进入个人上报记录。请勿填入真实个人信息。</view>
+    </view>
+  </view>
+  <view class="guide-panel" wx:else>
+    <view class="guide-section">
+      <view class="guide-title">我们可能收集的信息</view>
+      <view class="guide-list">
+        <view class="guide-list-item">你选择的地点信息与坐标</view>
+        <view class="guide-list-item">你填写的具体位置、问题类型、发生日期与大致时段</view>
+        <view class="guide-list-item">你主动上传的辅助图片</view>
+        <view class="guide-list-item">你填写的备注内容</view>
+      </view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">信息的用途</view>
+      <view class="guide-copy">这些信息仅用于：</view>
+      <view class="guide-list">
+        <view class="guide-list-item">记录校园公共空间吸烟问题线索</view>
+        <view class="guide-list-item">生成热点分布与统计结果</view>
+        <view class="guide-list-item">为后续环境治理与核查提供参考</view>
+      </view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">关于图片</view>
+      <view class="guide-list">
+        <view class="guide-list-item">图片上传为可选功能，不是必填项</view>
+        <view class="guide-list-item">请尽量避免上传可识别个人人脸或明显隐私信息</view>
+        <view class="guide-list-item">图片及辅助材料不向普通用户公开展示，仅供后续核查参考</view>
+      </view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">关于位置信息</view>
+      <view class="guide-list">
+        <view class="guide-list-item">位置信息用于确定问题发生地点</view>
+        <view class="guide-list-item">如地图结果较宽泛，系统可能要求补充更具体的位置描述，以提高线索质量</view>
+      </view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">信息展示方式</view>
+      <view class="guide-list">
+        <view class="guide-list-item">普通用户可见的是热点统计、地点信息和文字摘要</view>
+        <view class="guide-list-item">不会在公开页面展示你上传的原始图片作为公开内容</view>
+      </view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">账号与身份信息说明</view>
+      <view class="guide-copy">本小程序采用微信静默登录，仅用于区分“我的上报记录”和防止重复、异常操作。公开页面不会展示上报人的微信身份、昵称、头像或手机号。热力地图仅展示点位、时间和统计信息。</view>
+      <view class="guide-copy">请勿上传包含清晰人脸、个人隐私或容易引发纠纷的图片与文字。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">使用原则</view>
+      <view class="guide-list">
+        <view class="guide-list-item">请尽量如实填写，避免恶意、虚假或重复上报</view>
+        <view class="guide-list-item">本工具用于校园公共环境问题记录，不用于公开曝光个人</view>
+      </view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">联系方式</view>
+      <view class="guide-copy">如对信息使用方式有疑问，可通过本小程序后续提供的联系入口反馈。</view>
+    </view>
+  </view>
+</view>

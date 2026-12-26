@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "监测概览",
+  "usingComponents": {
+    "demo-notice": "/components/demo-notice/index"
+  }
+}

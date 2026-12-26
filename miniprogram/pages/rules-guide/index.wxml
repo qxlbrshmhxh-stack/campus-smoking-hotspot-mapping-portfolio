@@ -1,0 +1,30 @@
+<view class="page guide-page">
+  <view class="guide-head">
+    <view class="section-title">规则说明</view>
+    <view class="guide-lead">请围绕公共空间中的控烟问题进行真实、克制、清楚的上报。</view>
+  </view>
+
+  <view class="guide-panel">
+    <view class="guide-section">
+      <view class="guide-title">适合上报的情况</view>
+      <view class="guide-copy">有人在室内、半封闭区域或公共通行空间吸烟；现场烟味明显；地面、楼梯间、卫生间、入口等位置有烟头或烟味残留。</view>
+      <view class="guide-copy">建议优先上报教学楼、图书馆、食堂、宿舍楼道、公共活动空间等与校园公共环境相关的地点。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">不建议提交的内容</view>
+      <view class="guide-copy">请不要提交与控烟无关的内容、无法判断地点的模糊描述、重复刷屏内容，或只包含“门口”“楼道”等无法定位的简单词语。</view>
+      <view class="guide-copy">请不要上传包含清晰人脸、姓名、联系方式等个人信息的材料。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">真实上报</view>
+      <view class="guide-copy">请基于实际观察提交线索，尽量选择准确地点、填写清楚具体位置和日期。虚假或恶意内容会影响热点判断和治理效率。</view>
+    </view>
+
+    <view class="guide-section">
+      <view class="guide-title">保护个人隐私</view>
+      <view class="guide-copy">本工具用于记录公共空间吸烟问题，不用于公开曝光个人。请聚焦环境问题、地点情况和时间线索，避免对个人身份进行描述或指认。</view>
+    </view>
+  </view>
+</view>

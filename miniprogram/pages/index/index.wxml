@@ -1,0 +1,103 @@
+<view class="page home-page">
+  <demo-notice wx:if="{{demoMode}}" />
+  <view class="home-hero">
+    <text class="eyebrow">Campus Smoke Map</text>
+    <view class="home-title">校园控烟地图</view>
+    <view class="home-copy">面向校园公共空间的控烟线索上报与热点查看工具，帮助快速发现高频问题点位。</view>
+    <view class="quick-actions">
+      <view class="quick-action primary-action" bindtap="goReport">我要上报</view>
+      <view class="quick-action" bindtap="goMap">查看热力地图</view>
+    </view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-head">
+      <view>
+        <view class="section-title">快速入口</view>
+        <view class="section-subtitle">按使用场景进入对应页面</view>
+      </view>
+    </view>
+    <view class="action-grid">
+      <view class="entry-card" bindtap="goMap">
+        <text class="entry-title">热力地图</text>
+        <text class="entry-copy">查看热点分布</text>
+      </view>
+      <view class="entry-card" bindtap="goReport">
+        <text class="entry-title">线索上报</text>
+        <text class="entry-copy">提交控烟问题</text>
+      </view>
+      <view class="entry-card" bindtap="openOverview">
+        <text class="entry-title">监测概览</text>
+        <text class="entry-copy">查看治理视角</text>
+      </view>
+      <view class="entry-card" bindtap="openSummary">
+        <text class="entry-title">汇总卡片</text>
+        <text class="entry-copy">生成展示摘要</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-title">上报步骤</view>
+    <view class="steps">
+      <view class="step-row">
+        <text class="step-index">1</text>
+        <view>
+          <view class="step-title">定位问题场所</view>
+          <view class="step-copy">通过地图搜索、选点或当前位置确定大致场所。</view>
+        </view>
+      </view>
+      <view class="step-row">
+        <text class="step-index">2</text>
+        <view>
+          <view class="step-title">补充具体位置</view>
+          <view class="step-copy">填写楼层、门口、楼梯间等更明确的描述。</view>
+        </view>
+      </view>
+      <view class="step-row">
+        <text class="step-index">3</text>
+        <view>
+          <view class="step-title">提交线索</view>
+          <view class="step-copy">选择问题类型，可选上传一张辅助证据图片。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-head">
+      <view>
+        <view class="section-title">热点预览</view>
+        <view class="section-subtitle">{{loading ? '正在同步最新热点' : '近期高频上报点位'}}</view>
+      </view>
+      <view class="text-link" bindtap="goMap">全部</view>
+    </view>
+    <view wx:if="{{errorMessage}}" class="home-notice">{{errorMessage}}</view>
+    <view wx:if="{{hotspotPreview.length === 0}}" class="empty-copy">暂无热点数据</view>
+    <view wx:for="{{hotspotPreview}}" wx:key="id" class="preview-card" data-location-key="{{item.locationKey}}" bindtap="openHotspot">
+      <view>
+        <view class="preview-title">{{item.displayTitle || item.locationName}}</view>
+        <view class="preview-subtitle">{{item.displaySubtitle || item.area}}</view>
+      </view>
+      <text class="preview-count">{{item.totalCount}} 次</text>
+    </view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-head">
+      <view>
+        <view class="section-title">近期反馈</view>
+        <view class="section-subtitle">最新上报线索摘要</view>
+      </view>
+      <view class="text-link" bindtap="goProfile">我的</view>
+    </view>
+    <view wx:if="{{recentFeedback.length === 0}}" class="empty-copy">暂无近期反馈</view>
+    <view wx:for="{{recentFeedback}}" wx:key="id" class="feedback-row">
+      <view class="feedback-top">
+        <text class="feedback-title">{{item.locationName}}</text>
+        <text class="feedback-time">{{item.time}}</text>
+      </view>
+      <view class="feedback-meta">{{item.specificLocation || '未填写具体位置'}} · {{item.type}}</view>
+    </view>
+  </view>
+</view>

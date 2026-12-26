@@ -1,0 +1,73 @@
+<view class="page detail-page">
+  <demo-notice wx:if="{{demoMode}}" />
+  <view class="detail-head">
+    <view>
+      <view class="location-name">{{hotspot.cleanTitle || hotspot.title}}</view>
+      <view class="location-area">{{hotspot.subtitle}}</view>
+    </view>
+    <text class="severity severity-{{hotspot.severityClass}}">{{hotspot.severity}}</text>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-value">{{hotspot.totalCount}}</text>
+      <text class="stat-label">总上报</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{hotspot.count7d}}</text>
+      <text class="stat-label">近7天</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{hotspot.count30d}}</text>
+      <text class="stat-label">近30天</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value small">{{hotspot.latestReportAt}}</text>
+      <text class="stat-label">最近上报</text>
+    </view>
+  </view>
+
+  <view class="summary-box">
+    <view class="panel-title">热点概况</view>
+    <view class="summary-copy">近30天上报 {{hotspot.count30d}} 次。</view>
+  </view>
+
+  <view class="specific-panel">
+    <view class="panel-title">高频具体位置</view>
+    <view wx:if="{{!loading && specificLocationStats.length > 0}}" class="specific-list">
+      <view wx:for="{{specificLocationStats}}" wx:key="name" class="specific-row">
+        <view>
+          <view class="specific-name">{{item.name}}</view>
+          <view class="specific-meta">最近：{{item.latestTime}}</view>
+        </view>
+        <text class="specific-count">{{item.count}} 次</text>
+      </view>
+    </view>
+    <view wx:elif="{{!loading}}" class="specific-empty">暂无可统计的具体位置</view>
+  </view>
+
+  <view class="panel-title">近期摘要</view>
+  <view wx:if="{{loading}}" class="state-panel">
+    <view class="state-title">正在加载近期摘要</view>
+    <view class="state-copy">正在同步该地点的最新上报...</view>
+  </view>
+  <view wx:elif="{{errorMessage}}" class="state-panel error-panel">
+    <view class="state-title">摘要暂时不可用</view>
+    <view class="state-copy">{{errorMessage}}</view>
+    <button class="state-action" bindtap="retryLoad">重新加载</button>
+  </view>
+  <view wx:elif="{{loaded && summaries.length === 0}}" class="state-panel">
+    <view class="state-title">暂无近期上报</view>
+    <view class="state-copy">这个地点暂时没有可展示的近期摘要。</view>
+  </view>
+  <view wx:if="{{!loading && summaries.length > 0}}" class="summary-list">
+    <view wx:for="{{summaries}}" wx:key="id" class="summary-card">
+      <view class="summary-top">
+        <text class="summary-type">{{item.type}}</text>
+        <text class="summary-time">{{item.time}}</text>
+      </view>
+      <view class="summary-location">具体位置：{{item.displayLocation}}</view>
+      <view class="summary-text">{{item.summary}}</view>
+    </view>
+  </view>
+</view>
